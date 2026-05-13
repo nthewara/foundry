@@ -316,7 +316,7 @@ This template deploys **89 Azure resources** organized into the following catego
 - 4 System-assigned Managed Identities
 
 ### Monitoring (24 resources)
-- 24 Diagnostic Settings (logs and metrics for all resources)
+- 25 Diagnostic Settings (logs and metrics for all resources, incl. AI Foundry account **and** project)
 
 ---
 
@@ -364,7 +364,8 @@ All deployed resources send diagnostic data to:
 | Virtual Networks | Flow logs, peering events | Bytes in/out |
 | Azure Firewall | Application rules, Network rules, DNS | Throughput, health |
 | NSGs | Flow logs, rule hits | - |
-| AI Foundry | Request logs, audit logs | Requests, latency |
+| AI Foundry Account | RequestResponse, Audit, Trace | Requests, latency, tokens |
+| AI Foundry Project | RequestResponse, Audit, Trace, Agents | Requests, latency, tokens |
 | Storage Account | Read/write operations | Capacity, transactions |
 | CosmosDB | Query performance, requests | RU consumption |
 | AI Search | Operations, indexing | Query latency |

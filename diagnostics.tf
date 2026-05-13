@@ -280,7 +280,7 @@ resource "azurerm_monitor_diagnostic_setting" "ai_search" {
   }
 }
 
-########## AI Foundry (Cognitive Services) Diagnostics
+########## AI Foundry Account (Cognitive Services) Diagnostics
 ##########
 
 data "azurerm_monitor_diagnostic_categories" "ai_foundry" {
@@ -302,6 +302,37 @@ resource "azurerm_monitor_diagnostic_setting" "ai_foundry" {
 
   dynamic "enabled_log" {
     for_each = data.azurerm_monitor_diagnostic_categories.ai_foundry.log_category_types
+    content {
+      category = enabled_log.value
+    }
+  }
+}
+
+########## AI Foundry Project Diagnostics
+##########
+# Diagnostic settings for the AI Foundry Project (child of the Cognitive Services account).
+# Sends Audit, RequestResponse, Trace, and AzureOpenAI logs/metrics to LAW + Storage.
+
+data "azurerm_monitor_diagnostic_categories" "ai_foundry_project" {
+  depends_on  = [azapi_resource.ai_foundry_project]
+  resource_id = azapi_resource.ai_foundry_project.id
+}
+
+resource "azurerm_monitor_diagnostic_setting" "ai_foundry_project" {
+  name                       = "${azapi_resource.ai_foundry_project.name}-diag"
+  target_resource_id         = azapi_resource.ai_foundry_project.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.law.id
+  storage_account_id         = azurerm_storage_account.storage_account.id
+
+  dynamic "metric" {
+    for_each = data.azurerm_monitor_diagnostic_categories.ai_foundry_project.metrics
+    content {
+      category = metric.value
+    }
+  }
+
+  dynamic "enabled_log" {
+    for_each = data.azurerm_monitor_diagnostic_categories.ai_foundry_project.log_category_types
     content {
       category = enabled_log.value
     }
